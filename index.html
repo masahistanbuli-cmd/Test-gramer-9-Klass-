@@ -594,3 +594,294 @@
       </div>
 
       <button type="button" class="primary-btn" id="start-btn">بدء الاختبار الآن</button>
+    </div>
+  </div>
+
+  <!-- LOCKED SCREEN -->
+  <div id="locked-screen" class="screen">
+    <div class="hero-box" id="locked-hero-box">
+      <div class="hero-icon">🔒</div>
+      <h2>تم قفل الاختبار في هذا المتصفح</h2>
+      <p>لا يُسمح بإعادة المحاولة في نفس المتصفح خلال فترة الـ 7 أيام.</p>
+      <div class="warning-note">⚠️ تم رصد جلسة سابقة مقفلة محلياً.</div>
+      <div class="summary-box">
+        <div class="summary-student" id="locked-student">الطالب: —</div>
+        <strong id="locked-score">0 / 125</strong>
+        <span id="locked-correct-detail">الإجابات الصحيحة: 0 / 25</span>
+      </div>
+      <button type="button" class="wa-btn" id="locked-wa-btn">إرسال النتيجة مباشرة عبر الواتساب</button>
+      <button type="button" class="secondary-btn" id="locked-review-btn">عرض الأخطاء والشرح</button>
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">السؤال</span>
+        <span class="hud-val" id="hud-q">1 / 25</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">الوقت</span>
+        <span class="hud-val timer-txt" id="hud-time">60s</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">الدرجة</span>
+        <span class="hud-val gold" id="hud-score">0 / 125</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="game-card">
+      <div class="q-meta">
+        <span class="q-badge" id="q-orig-num">سؤال #1</span>
+        <span class="status-pill" id="status-pill">تم التثبيت</span>
+      </div>
+
+      <div class="q-sentence" id="q-text">У _____ есть экзамен?</div>
+
+      <div class="opts-list" id="opts-list"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="feedback-countdown" id="feedback-countdown"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen" class="screen">
+    <div class="hero-box">
+      <div class="hero-icon">✅</div>
+      <h2>تم إنهاء الاختبار</h2>
+      <p>تم تسجيل نتيجتك النهائية وقفل الاختبار في هذا المتصفح.</p>
+      <div class="warning-note">⚠️ لا يُسمح بإعادة الاختبار في نفس المتصفح.</div>
+
+      <div class="summary-box">
+        <div class="summary-student" id="final-student">الطالب: —</div>
+        <strong id="final-score">0 / 125</strong>
+        <span id="final-correct-detail">الإجابات الصحيحة: 0 / 25</span>
+      </div>
+
+      <button type="button" class="primary-btn" id="end-review-btn">عرض الأخطاء مع شرح القاعدة</button>
+      <button type="button" class="wa-btn" id="end-wa-btn">إرسال النتيجة مباشرة عبر الواتساب</button>
+
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+
+  <!-- REVIEW MISTAKES SCREEN -->
+  <div id="review-screen" class="screen">
+    <div class="review-header">
+      <h2>مراجعة الأخطاء والشرح</h2>
+      <p id="review-subtitle">الأسئلة التي أخطأ فيها الطالب مع شرح القاعدة</p>
+    </div>
+
+    <div class="review-list" id="review-list"></div>
+
+    <button type="button" class="wa-btn" id="review-wa-btn">إرسال النتيجة عبر الواتساب وإغلاق الصفحة</button>
+    <p class="footer-wish" style="text-align:center;">Удачи вам!</p>
+  </div>
+
+  <!-- CLOSED SCREEN -->
+  <div id="closed-screen" class="screen">
+    <div class="hero-box">
+      <div class="hero-icon">🔒</div>
+      <h2>تم إرسال النتيجة وإغلاق الجلسة</h2>
+      <p>تم إرسال نتيجتك إلى الواتساب بنجاح. إذا لم تُغلق نافذة المتصفح تلقائياً، يمكنك إغلاقها الآن.</p>
+      <a id="manual-wa-link" href="#" target="_top" rel="noopener noreferrer" class="wa-btn" style="display:block;text-decoration:none;text-align:center;margin-bottom:12px;">اضغط هنا إذا لم يفتح الواتساب تلقائياً</a>
+      <div class="warning-note">⚠️ تم قفل الاختبار ولا يمكن إعادته في هذا المتصفح.</div>
+      <p class="footer-wish">Удачи вам!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const API_URL = "";
+  const REQUIRE_SERVER_LOCK = false;
+  const SERVER_TIMEOUT_MS = 8000;
+
+  const POINTS_PER_QUESTION = 5;
+  const LEGACY_QUIZ_KEYS = ["ru_gram_9_1_25_v5_done"];
+  const QUIZ_KEY = "ru_gram_9_1_25_v7_done";
+  const EXTRA_LS_KEYS = [QUIZ_KEY, "ru_gram_9_1_25_fp_lock", "ru_gram_9_1_25_state"];
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+  const EXPIRY_STORAGE_KEY = "ru_gram_9_1_25_v7_exp";
+  const EXPIRY_COOKIE_KEY = "ru_gram_9_1_25_v7_exp_c";
+  const COOKIE_LAYERS = [
+    "ru_gram_9_1_25_v7_c1",
+    "ru_gram_9_1_25_v7_c2",
+    "ru_gram_9_1_25_v7_c3",
+    "ru_gram_9_1_25_v7_c4"
+  ];
+  const WIN_MARKER = "RU_GRAM_9_1_25_V7_FINISHED";
+  const LOCK_DB_NAME = "ru_gram_lock_db_v2";
+  const LOCK_STORE_NAME = "locks";
+  const CACHE_LOCK_NAME = "ru-gram-lock-cache-v2";
+  const CACHE_LOCK_URL = "./__ru_gram_lock_marker_v2__";
+  const WHATSAPP_PHONE = "963938790250";
+
+  try {
+    document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+    document.addEventListener("copy", function(e) {
+      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
+      e.preventDefault();
+    });
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "i", "J", "j", "C", "c"].indexOf(e.key) !== -1) || (e.ctrlKey && ["u", "U", "s", "S"].indexOf(e.key) !== -1)) {
+        e.preventDefault();
+      }
+    });
+  } catch (e) {}
+
+  function getLocalDeviceFingerprint() {
+    try {
+      const parts = [
+        navigator.userAgent || "",
+        navigator.language || "",
+        screen.width + "x" + screen.height + "x" + (screen.colorDepth || ""),
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+        navigator.hardwareConcurrency || "",
+        navigator.platform || ""
+      ];
+      const str = parts.join("|");
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return "fp_" + Math.abs(hash).toString(36);
+    } catch (e) {
+      return "fp_unknown";
+    }
+  }
+
+  function writeCacheLock(payloadStr) {
+    try {
+      if (!("caches" in window)) return;
+      caches.open(CACHE_LOCK_NAME).then(function(cache) {
+        return cache.put(CACHE_LOCK_URL, new Response(payloadStr, {
+          headers: { "Content-Type": "application/json" }
+        }));
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  function readCacheLock() {
+    return new Promise(function(resolve) {
+      try {
+        if (!("caches" in window)) return resolve(null);
+        caches.open(CACHE_LOCK_NAME).then(function(cache) {
+          return cache.match(CACHE_LOCK_URL);
+        }).then(function(res) {
+          if (!res) return resolve(null);
+          return res.text();
+        }).then(function(txt) {
+          resolve(txt || null);
+        }).catch(function() { resolve(null); });
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function openLockDb() {
+    return new Promise(function(resolve) {
+      try {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(LOCK_DB_NAME, 1);
+        req.onupgradeneeded = function() {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(LOCK_STORE_NAME)) {
+            db.createObjectStore(LOCK_STORE_NAME, { keyPath: "key" });
+          }
+        };
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function writeIndexedDbLock(key, payloadStr) {
+    openLockDb().then(function(db) {
+      if (!db) return;
+      try {
+        const tx = db.transaction(LOCK_STORE_NAME, "readwrite");
+        tx.objectStore(LOCK_STORE_NAME).put({ key: key, payload: payloadStr, ts: Date.now() });
+      } catch (e) {}
+    });
+  }
+
+  function readIndexedDbLock(key) {
+    return new Promise(function(resolve) {
+      openLockDb().then(function(db) {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(LOCK_STORE_NAME, "readonly");
+          const req = tx.objectStore(LOCK_STORE_NAME).get(key);
+          req.onsuccess = function() { resolve(req.result ? req.result.payload : null); };
+          req.onerror = function() { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    });
+  }
+
+  function normalizeArabicName(s) {
+    return String(s || "")
+      .trim()
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function writePreStartAttemptLock(quizKey, studentNameVal) {
+    const marker = JSON.stringify({
+      started: true,
+      student: studentNameVal || "غير محدد",
+      fp: getLocalDeviceFingerprint(),
+      ts: Date.now()
+    });
+    try { localStorage.setItem(quizKey + "_started", marker); } catch (e) {}
+    try { sessionStorage.setItem(quizKey + "_started", marker); } catch (e) {}
+    writeSingleCookie(quizKey + "_started", marker, 60 * 60 * 24 * 365 * 5, "");
+    writeIndexedDbLock(quizKey + "_started", marker);
+    writeCacheLock(marker);
+    try {
+      if (history && history.replaceState) {
+        history.replaceState(null, "", "#locked");
+      }
+    } catch (e) {}
+  }
+
+  function hasPreStartAttemptLock(quizKey) {
+    try { if (localStorage.getItem(quizKey + "_started")) return true; } catch (e) {}
+    try { if (sessionStorage.getItem(quizKey + "_started")) return true; } catch (e) {}
+    try { if (readSingleCookie(quizKey + "_started")) return true; } catch (e) {}
+    try { if (window.location.hash === "#locked") return true; } catch (e) {}
+    return false;
+  }
+
+  const QUESTIONS = [
+    { id: 1, q: "У _____ есть экзамен?", opts: ["они", "им", "них", "о них"], ans: 2, exp: "أداة الإضافة (у) تطلب حالة المضاف إليه (Родительный падеж)، ومع الضمير (они) نضيف الحرف (н-) بعد أداة الإضافة ليصبح (у них)." },
+    { id: 2, q: "Я взял три _____.", opts: ["книга", "книги", "книге", "о книге"], ans: 1, exp: "العدد (три) يطلب الاسم بعده في حالة المضاف إليه للمفرد (Родительный падеж ед.ч)، وتنتهي كلمة (книга) في المؤنث بـ (-и): (три книги)." },
+    { id: 3, q: "Дети идут из _____.", opts: ["школа", "школы", "школе", "о школе"], ans: 1, exp: "أداة الإضافة (из = من) مع السؤال (откуда?) تطلب حالة المضاف إليه (Родительный падеж)، والاسم المؤنث (школа) يأخذ النهاية (-ы): (из школы)." },
+    { id: 4, q: "У меня нет _____.", opts: ["словарь", "словарю", "словаря", "словаре"], ans: 2, exp: "كلمة النفي (нет) تطلب حالة المضاف إليه (Родительный падеж)، والاسم المذكر المنتهي بـ (-ь) مثل (словарь) يأخذ النهاية (-я): (словаря)." },
+    { id: 5, q: "Вчера не было _____.", opts: ["физика", "физики", "физике", "о физике"], ans: 1, exp: "التعبير (не было = لم يكن) يطلب حالة المضاف إليه (Родительный падеж)، وبعد الحرف (к) نضع النهاية (-и) وليس (-ы): (физики)." },
+    { id: 6, q: "У _____ есть книга.", opts: ["Зияд", "Зияду", "Зияда", "Зияде"], ans: 2, exp: "أداة الإضافة (у) تطلب حالة المضاف إليه (Родительный падеж)، والاسم المذكر (Зияд) يأخذ النهاية (-а): (у Зияда)." },
+    { id: 7, q: "Студенты едут из _____.", opts: ["больница", "больницы", "больнице", "о больнице"], ans: 1, exp: "أداة الإضافة (из) تطلب حالة المضاف إليه (Родительный падеж)، والاسم المؤنث (больница) المنتهي بـ (-а) يأخذ النهاية (-ы): (из больницы)." },
+    { id: 8, q: "У меня есть два _____.", opts: ["билет", "билету", "билета", "билете"], ans: 2, exp: "العدد (два) يطلب الاسم المذكر بعده في حالة المضاف إليه للمفرد (Родительный падеж ед.ч)، فيأخذ (билет) النهاية (-а): (два билета)." },
+    { id: 9, q: "У меня нет _____.", opts: ["насморк", "насморку", "насморка", "насморке"], ans: 2, exp: "كلمة النفي (нет) تطلب حالة المضاف إليه (Родительный падеж)، والاسم المذكر (насморк) يأخذ النهاية (-а): (насморка)." },
+    { id: 10, q: "Вчера не было _____.", opts: ["урок", "уроку", "урока", "уроке"], ans: 2, exp: "التعبير (не было) يطلب حالة المضاف إليه (Родительный падеж)، والاسم المذكر (урок) يأخذ النهاية (-а): (урока)." },
+    { id: 11, q: "Я купил в магазине две _____.", opts: ["тетрадь", "тетради", "тетраде", "о тетради"], ans: 1, exp: "العدد (две) للمؤنث يطلب حالة المضاف إليه للمفرد (Родительный падеж ед.ч)، والاسم المؤنث المنتهي بـ (-ь) مثل (тетрадь) يأخذ (-и): (две тетради)." },
+    { id: 12, q: "У _____ есть брат?", opts: ["ты", "тебе", "тебя", "о тебе"], ans: 2, exp: "أداة الإضافة (у) تطلب حالة المضاف إليه (Родительный падеж)، والضمير (ты) في هذه الحالة يصبح (тебя): (у тебя)." },
+    { id: 13, q: "Он приехал из _____.", opts: ["Россия", "России", "Россию", "о России"], ans: 1, exp: "أداة الإضافة (из) تطلب حالة المضاف إليه
